@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>HeyGen Avatar Session</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; margin: 0; padding: 0; }
+    iframe { width: 100%; height: 80vh; border: none; }
+    button { margin: 20px; padding: 10px 20px; font-size: 18px; }
+  </style>
+</head>
+<body>
+  <h2>Avatar Session</h2>
+
+  <!-- 👇 Replace YOUR_LINK_HERE with your actual HeyGen LiveAvatar URL -->
+  <iframe id="avatarFrame" src="https://labs.heygen.com/interactive-avatar/share?share=eyJxdWFsaXR5IjoiaGlnaCIsImF2YXRhck5hbWUiOiJUaGFkZGV1c19Qcm9mZXNzaW9uYWxMb29r%0D%0AX3B1YmxpYyIsInByZXZpZXdJbWciOiJodHRwczovL2ZpbGVzMi5oZXlnZW4uYWkvYXZhdGFyL3Yz%0D%0ALzhkYzJjYWExNzJjZDRlNjc5NmIzN2U5ZjE2OTU0YjdlXzU1OTUwL3ByZXZpZXdfdGFyZ2V0Lndl%0D%0AYnAiLCJuZWVkUmVtb3ZlQmFja2dyb3VuZCI6dHJ1ZSwia25vd2xlZGdlQmFzZUlkIjoiZmQyNmUw%0D%0AOTc3ZjM4NGNmMjhhM2YyZTIxYjFkNzY4ZjAiLCJ1c2VybmFtZSI6IjYyMmM3NTAxNzY0MjQ3ZTFi%0D%0ANDQ2NDg3MzA0YzE5MjY5In0%3D"></iframe>
+
+  <button id="endBtn">Finish Session</button>
+
+  <script>
+    // When the participant clicks Finish, tell Gorilla to continue
+    document.getElementById('endBtn').addEventListener('click', function() {
+      window.parent.postMessage({ event: 'callEnded' }, '*');
+    });
+  </script>
+</body>
+</html>
